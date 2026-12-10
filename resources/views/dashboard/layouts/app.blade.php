@@ -18,7 +18,7 @@
     document.documentElement.classList.add('light');
   }
 </script>
-@vite(['resources/css/dashboard.css'])
+{{ \App\Support\InlineStyles::tag('resources/css/dashboard.css') }}
 @stack('head')
 </head>
 <body>
