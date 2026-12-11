@@ -6,7 +6,7 @@
 <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin/>
 {{-- Paint the dark background immediately so there is no white flash while the stylesheet loads. --}}
 <style>html,body{background:#050B09;color:#E8F2EE}</style>
-@vite(['resources/css/emerald.css'])
+{{ \App\Support\InlineStyles::tag('resources/css/emerald.css') }}
 @stack('head')
 </head>
 <body class="em-body">

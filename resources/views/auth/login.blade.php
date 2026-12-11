@@ -9,7 +9,7 @@
 <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin/>
 <style>html,body{background:#050B09;color:#E8F2EE}</style>
-@vite(['resources/css/emerald.css'])
+{{ \App\Support\InlineStyles::tag('resources/css/emerald.css') }}
 </head>
 <body class="em-body">
 <main class="em-auth">
