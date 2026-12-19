@@ -1,4 +1,6 @@
-# Michael Agbozo Portfolio
+# ![Michael Agbozo — Portfolio](./.github/portfolio-cover.svg)
+
+[Local setup](#local-setup) · [Tech stack](#tech-stack) · [Features](#current-features) · [Project map](#project-map) · [Deployment](#deployment-notes)
 
 This is Michael Agbozo's personal portfolio website built with Laravel.
 
