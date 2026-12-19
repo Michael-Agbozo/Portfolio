@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+<title>Michael Agbozo — Portfolio</title>
+<rect width="1200" height="300" rx="20" fill="#101d29"/>
+<circle cx="955" cy="150" r="107" fill="#ff704e"/>
+<g stroke="#f9edcf" stroke-width="2" fill="none">
+<path d="M680 320 C1010 180 620 120 910 -20"/>
+<path d="M690 320 C1016 180 633 120 922 -20"/>
+<path d="M700 320 C1022 180 646 120 934 -20"/>
+<path d="M710 320 C1028 180 659 120 946 -20"/>
+<path d="M720 320 C1034 180 672 120 958 -20"/>
+<path d="M730 320 C1040 180 685 120 970 -20"/>
+<path d="M740 320 C1046 180 698 120 982 -20"/>
+<path d="M750 320 C1052 180 711 120 994 -20"/>
+<path d="M760 320 C1058 180 724 120 1006 -20"/>
+<path d="M770 320 C1064 180 737 120 1018 -20"/>
+<path d="M780 320 C1070 180 750 120 1030 -20"/>
+<path d="M790 320 C1076 180 763 120 1042 -20"/>
+<path d="M800 320 C1082 180 776 120 1054 -20"/>
+<path d="M810 320 C1088 180 789 120 1066 -20"/>
+<path d="M820 320 C1094 180 802 120 1078 -20"/>
+<path d="M830 320 C1100 180 815 120 1090 -20"/>
+<path d="M840 320 C1106 180 828 120 1102 -20"/>
+<path d="M850 320 C1112 180 841 120 1114 -20"/>
+<path d="M860 320 C1118 180 854 120 1126 -20"/>
+<path d="M870 320 C1124 180 867 120 1138 -20"/>
+<path d="M880 320 C1130 180 880 120 1150 -20"/>
+<path d="M890 320 C1136 180 893 120 1162 -20"/>
+<path d="M900 320 C1142 180 906 120 1174 -20"/>
+<path d="M910 320 C1148 180 919 120 1186 -20"/>
+<path d="M920 320 C1154 180 932 120 1198 -20"/>
+</g>
+<g font-family="Arial, sans-serif" fill="#fff6e2">
+<text x="60" y="75" font-size="20" font-weight="bold" letter-spacing="6" fill="#ff886b">PORTFOLIO</text>
+<text x="55" y="173" font-size="81" font-weight="bold" letter-spacing="-4">Michael Agbozo</text>
+<text x="60" y="235" font-size="23" letter-spacing="1">Web development  /  Design</text>
+</g>
+</svg>
