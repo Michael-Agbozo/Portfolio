@@ -78,10 +78,15 @@ class Project extends Model
     /** Search-result description: the summary, topped up from the write-up, about 155 characters. */
     public function seoDescription(): string
     {
-        $text = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(
-            trim(($this->meta ?? '').'. '.($this->body ?? ''), '. ')
-        ), ENT_QUOTES | ENT_HTML5)));
-        $text = str_replace(['..', ' — ', ' -'], ['.', ' – ', ' –'], $text);
+        $clean = fn (?string $value) => trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags((string) $value), ENT_QUOTES | ENT_HTML5)));
+        $summary = $clean($this->meta);
+        $body = $clean($this->body);
+
+        // Join summary and write-up as sentences, without doubling the full stop.
+        if ($summary !== '' && $body !== '' && ! preg_match('/[.!?]$/u', $summary)) {
+            $summary .= '.';
+        }
+        $text = trim($summary.' '.$body);
 
         if ($text === '') {
             return 'A web development, design or IT systems project by Michael Agbozo, a Ghana-based developer and designer.';
