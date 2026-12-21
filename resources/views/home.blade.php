@@ -14,7 +14,14 @@
             '@id' => url('/').'#person',
             'name' => 'Michael Agbozo',
             'url' => url('/'),
-            'image' => asset('images/michael-portrait.jpg'),
+            'image' => [
+                '@type' => 'ImageObject',
+                'url' => asset('images/michael-portrait.jpg'),
+                'contentUrl' => asset('images/michael-portrait.jpg'),
+                'caption' => 'Michael Agbozo',
+                'width' => 900,
+                'height' => 1350,
+            ],
             'email' => 'michaelsogagbozo@gmail.com',
             'jobTitle' => 'IT Systems & Web Developer',
             'address' => [
@@ -33,6 +40,8 @@
                 'https://web.facebook.com/mykell.writes.official',
                 'https://twitter.com/mykell_Writes',
                 'https://www.instagram.com/mykell_writes/',
+                'https://github.com/Michael-Agbozo',
+                'https://www.linkedin.com/in/michael-agbozo-797b3a162/',
             ],
         ],
         [

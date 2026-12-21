@@ -1,7 +1,7 @@
 @extends('layouts.emerald')
 @use('App\Support\Thumbnail')
-@section('title', __('About Michael Agbozo | Remote Web Developer, Designer and IT Systems Support'))
-@section('meta_description', __('About Michael Agbozo: Ghana-based IT Systems and Web Developer offering remote Laravel development, WordPress websites, brand identity design, print cutline artwork, and IT systems support.'))
+@section('title', __('About Michael Agbozo | Web Developer & IT Systems Pro'))
+@section('meta_description', __('Ghana-based web developer and designer building Laravel apps, WordPress sites and brand identities for remote clients, plus hands-on IT systems support.'))
 @section('canonical', route('about'))
 @section('og_image', asset('images/michael-og.jpg'))
 @php
@@ -59,7 +59,14 @@
             '@id' => url('/').'#person',
             'name' => 'Michael Agbozo',
             'url' => url('/'),
-            'image' => asset('images/michael-portrait.jpg'),
+            'image' => [
+                '@type' => 'ImageObject',
+                'url' => asset('images/michael-portrait.jpg'),
+                'contentUrl' => asset('images/michael-portrait.jpg'),
+                'caption' => 'Michael Agbozo',
+                'width' => 900,
+                'height' => 1350,
+            ],
             'email' => 'michaelsogagbozo@gmail.com',
             'jobTitle' => 'IT Systems & Web Developer',
             'address' => [
@@ -78,6 +85,8 @@
                 'https://web.facebook.com/mykell.writes.official',
                 'https://twitter.com/mykell_Writes',
                 'https://www.instagram.com/mykell_writes/',
+                'https://github.com/Michael-Agbozo',
+                'https://www.linkedin.com/in/michael-agbozo-797b3a162/',
             ],
         ],
         [

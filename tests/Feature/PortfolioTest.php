@@ -86,8 +86,8 @@ class PortfolioTest extends TestCase
 
         $response->assertOk();
         $response->assertViewIs('about');
-        $response->assertSee('<title>About Michael Agbozo | Remote Web Developer, Designer and IT Systems Support</title>', false);
-        $response->assertSee('Ghana-based IT Systems and Web Developer offering remote Laravel development', false);
+        $response->assertSee('<title>About Michael Agbozo | Web Developer &amp; IT Systems Pro</title>', false);
+        $response->assertSee('Ghana-based web developer and designer building Laravel apps', false);
         $response->assertSee('"ProfilePage"', false);
         $response->assertSee('"@type": "BreadcrumbList"', false);
         $response->assertSee('Four Corners Community Services');
