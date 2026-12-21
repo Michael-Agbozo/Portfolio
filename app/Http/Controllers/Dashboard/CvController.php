@@ -4,20 +4,25 @@ namespace App\Http\Controllers\Dashboard;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class CvController extends Controller
 {
-    private const DIRECTORY = 'cv';
-    private const FILENAME = 'michael-agbozo-cv.pdf';
+    /**
+     * Kept on the public storage disk (like other uploads) so it survives
+     * redeploys; public/ is rebuilt from scratch on every deploy.
+     */
+    public const PATH = 'cv/michael-agbozo-cv.pdf';
 
     public function show()
     {
-        $path = public_path(self::DIRECTORY.'/'.self::FILENAME);
+        $disk = Storage::disk('public');
+        $exists = $disk->exists(self::PATH);
         $cv = [
-            'exists' => is_file($path),
-            'url' => asset(self::DIRECTORY.'/'.self::FILENAME),
-            'size' => is_file($path) ? filesize($path) : null,
-            'updated_at' => is_file($path) ? filemtime($path) : null,
+            'exists' => $exists,
+            'url' => url('/'.self::PATH),
+            'size' => $exists ? $disk->size(self::PATH) : null,
+            'updated_at' => $exists ? $disk->lastModified(self::PATH) : null,
         ];
 
         return view('dashboard.cv.show', compact('cv'));
@@ -29,14 +34,21 @@ class CvController extends Controller
             'cv' => 'required|file|mimes:pdf|max:10240',
         ]);
 
-        $directory = public_path(self::DIRECTORY);
-
-        if (!is_dir($directory)) {
-            mkdir($directory, 0755, true);
-        }
-
-        $request->file('cv')->move($directory, self::FILENAME);
+        $request->file('cv')->storeAs(dirname(self::PATH), basename(self::PATH), 'public');
 
         return back()->with('success', 'CV updated. The public download button now uses the new file.');
+    }
+
+    /** Public download at /cv/michael-agbozo-cv.pdf. */
+    public function download()
+    {
+        $disk = Storage::disk('public');
+        abort_unless($disk->exists(self::PATH), 404);
+
+        return response()->file($disk->path(self::PATH), [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="michael-agbozo-cv.pdf"',
+            'Cache-Control' => 'public, max-age=3600',
+        ]);
     }
 }

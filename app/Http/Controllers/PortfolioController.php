@@ -264,13 +264,25 @@ class PortfolioController extends Controller
     {
         $projects = Project::where('active', true)
             ->orderByDesc('updated_at')
-            ->get(['title', 'slug', 'updated_at']);
+            ->get(['title', 'slug', 'feature_image', 'images', 'updated_at']);
 
+        $services = self::SERVICES;
+        $lastUpdated = $projects->max('updated_at');
+
+        return response()
+            ->view('sitemap', compact('projects', 'services', 'lastUpdated'))
+            ->header('Content-Type', 'application/xml');
+    }
+
+    /** Plain-text site guide for AI assistants and AI search (see llmstxt.org). */
+    public function llms(): Response
+    {
+        $projects = Project::where('active', true)->orderBy('sort_order')->get();
         $services = self::SERVICES;
 
         return response()
-            ->view('sitemap', compact('projects', 'services'))
-            ->header('Content-Type', 'application/xml');
+            ->view('llms', compact('projects', 'services'))
+            ->header('Content-Type', 'text/markdown; charset=UTF-8');
     }
 
     public function sendContact(Request $request)

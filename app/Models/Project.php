@@ -50,6 +50,52 @@ class Project extends Model
         return 'slug';
     }
 
+    /**
+     * Search-result title, e.g. "Kingdom Arts Academy: WordPress Website | Michael Agbozo",
+     * kept within the ~60 characters Google shows.
+     */
+    public function seoTitle(): string
+    {
+        $stack = array_map('strtolower', $this->tech_stack ?? []);
+        $services = strtolower(implode(' ', array_merge($this->services ?? [], $this->tags ?? [])));
+
+        $kind = match (true) {
+            in_array('laravel', $stack, true) => 'Laravel Web App',
+            in_array('wordpress', $stack, true) => 'WordPress Website',
+            $this->category === 'design' || str_contains($services, 'brand') => 'Brand & Web Design',
+            default => 'Website Design',
+        };
+
+        foreach (["{$this->title}: {$kind} | Michael Agbozo", "{$this->title}: {$kind}"] as $title) {
+            if (mb_strlen($title) <= 60) {
+                return $title;
+            }
+        }
+
+        return "{$this->title} | Michael Agbozo";
+    }
+
+    /** Search-result description: the summary, topped up from the write-up, about 155 characters. */
+    public function seoDescription(): string
+    {
+        $text = trim(preg_replace('/\s+/', ' ', html_entity_decode(strip_tags(
+            trim(($this->meta ?? '').'. '.($this->body ?? ''), '. ')
+        ), ENT_QUOTES | ENT_HTML5)));
+        $text = str_replace(['..', ' — ', ' -'], ['.', ' – ', ' –'], $text);
+
+        if ($text === '') {
+            return 'A web development, design or IT systems project by Michael Agbozo, a Ghana-based developer and designer.';
+        }
+
+        if (mb_strlen($text) <= 155) {
+            return $text;
+        }
+
+        $cut = mb_substr($text, 0, 154);
+
+        return rtrim(mb_substr($cut, 0, mb_strrpos($cut, ' ') ?: 154), ' ,;:–-').'…';
+    }
+
     /** The cover image: the feature image, or else the first gallery image. */
     public function thumbnail(): ?string
     {

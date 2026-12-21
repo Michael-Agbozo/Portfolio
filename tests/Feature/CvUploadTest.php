@@ -2,41 +2,40 @@
 
 namespace Tests\Feature;
 
+use App\Http\Controllers\Dashboard\CvController;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class CvUploadTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_admin_can_upload_a_new_cv(): void
+    public function test_admin_can_upload_a_new_cv_and_visitors_can_download_it(): void
     {
-        $path = public_path('cv/michael-agbozo-cv.pdf');
-        $directory = dirname($path);
-        $backup = is_file($path) ? file_get_contents($path) : null;
+        Storage::fake('public');
 
-        try {
-            $user = User::factory()->create();
-            $file = UploadedFile::fake()->create('updated-cv.pdf', 100, 'application/pdf');
+        $this->actingAs(User::factory()->create())
+            ->post(route('dashboard.cv.update'), [
+                'cv' => UploadedFile::fake()->create('updated-cv.pdf', 100, 'application/pdf'),
+            ])
+            ->assertSessionHas('success');
 
-            $response = $this->actingAs($user)->post(route('dashboard.cv.update'), [
-                'cv' => $file,
-            ]);
+        // Saved in persistent storage, not public/, so a redeploy keeps it.
+        Storage::disk('public')->assertExists(CvController::PATH);
 
-            $response->assertSessionHas('success');
-            $this->assertFileExists($path);
-        } finally {
-            if ($backup !== null) {
-                if (!is_dir($directory)) {
-                    mkdir($directory, 0755, true);
-                }
+        auth()->logout();
+        $this->get('/cv/michael-agbozo-cv.pdf')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/pdf');
+    }
 
-                file_put_contents($path, $backup);
-            } elseif (is_file($path)) {
-                unlink($path);
-            }
-        }
+    public function test_missing_cv_is_not_found(): void
+    {
+        Storage::fake('public');
+
+        $this->get('/cv/michael-agbozo-cv.pdf')->assertNotFound();
     }
 }

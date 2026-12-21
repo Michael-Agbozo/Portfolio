@@ -1,11 +1,7 @@
 @extends('layouts.emerald')
 @use('App\Support\Thumbnail')
 @php
-  $projectDescription = \Illuminate\Support\Str::limit(
-      trim(strip_tags($project->meta ?: $project->body ?: 'A selected web development, design, or systems project by Michael Agbozo.')),
-      155,
-      ''
-  );
+  $projectDescription = $project->seoDescription();
   $projectImage = $project->thumbnail() ?? asset('images/michael-og.jpg');
   $projectImage = \Illuminate\Support\Str::startsWith($projectImage, ['http://', 'https://'])
       ? $projectImage
@@ -30,7 +26,7 @@
       'the-chronicles-conference-contact.jpg' => __('Contact'),
   ];
 @endphp
-@section('title', $project->title . ' — Michael Agbozo')
+@section('title', $project->seoTitle())
 @section('meta_description', $projectDescription)
 @section('canonical', route('project.show', $project))
 @section('og_type', 'article')
