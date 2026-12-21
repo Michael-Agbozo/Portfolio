@@ -28,6 +28,7 @@
 
 ## Profiles
 
+- LinkedIn: https://www.linkedin.com/in/michael-agbozo-797b3a162/
 - GitHub: https://github.com/Michael-Agbozo
 - Facebook: https://web.facebook.com/mykell.writes.official
 - X (Twitter): https://twitter.com/mykell_Writes

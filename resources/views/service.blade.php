@@ -33,6 +33,7 @@
                 'https://twitter.com/mykell_Writes',
                 'https://www.instagram.com/mykell_writes/',
                 'https://github.com/Michael-Agbozo',
+                'https://www.linkedin.com/in/michael-agbozo-797b3a162/',
             ],
         ],
         [

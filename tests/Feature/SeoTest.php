@@ -56,6 +56,7 @@ class SeoTest extends TestCase
     {
         $this->get('/')->assertOk()
             ->assertSee('"caption": "Michael Agbozo"', false)
-            ->assertSee('https://github.com/Michael-Agbozo', false);
+            ->assertSee('https://github.com/Michael-Agbozo', false)
+            ->assertSee('https://www.linkedin.com/in/michael-agbozo-797b3a162/', false);
     }
 }

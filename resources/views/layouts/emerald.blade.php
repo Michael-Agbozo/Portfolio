@@ -54,6 +54,8 @@
       <span>agbozo</span>
     </span>
     <div class="em-footer-links">
+      <a href="https://www.linkedin.com/in/michael-agbozo-797b3a162/" target="_blank" rel="me noopener">LinkedIn</a>
+      <a href="https://github.com/Michael-Agbozo" target="_blank" rel="me noopener">GitHub</a>
       <a href="https://www.instagram.com/mykell_writes/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://twitter.com/mykell_Writes" target="_blank" rel="noopener">X / Twitter</a>
       <a href="https://web.facebook.com/mykell.writes.official" target="_blank" rel="noopener">Facebook</a>
