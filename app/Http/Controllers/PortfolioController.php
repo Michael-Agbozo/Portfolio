@@ -18,6 +18,15 @@ class PortfolioController extends Controller
     private const CONTACT_FORM_MIN_SECONDS = 3;
     private const CONTACT_FORM_MAX_SECONDS = 21600;
 
+    /** Homepage FAQ: plain answers people (and AI assistants) can quote. */
+    public const HOME_FAQ = [
+        ['question' => "What services does Michael Agbozo offer?", 'answer' => "Michael Agbozo builds custom Laravel web applications and dashboards, designs and builds WordPress websites, creates brand identities and logos, prepares print-ready cutline artwork, and provides hands-on IT systems support for teams."],
+        ['question' => "Does Michael work with clients outside Ghana?", 'answer' => "Yes. Michael is based in Ghana and works remotely with clients worldwide. Recent projects include websites for organisations in Belgium, the Netherlands and the United States."],
+        ['question' => "Should my business choose WordPress or Laravel?", 'answer' => "WordPress suits websites that mainly share information, take bookings or sell products, and that your team wants to update themselves. Laravel suits custom systems such as dashboards, portals and internal tools with their own data and workflows. Michael can recommend the right fit after a short conversation about your goals."],
+        ['question' => "Can I update my website myself after launch?", 'answer' => "Yes. WordPress websites are set up so your team can edit pages, events and products without a developer, and Michael can stay on for ongoing support when you need it."],
+        ['question' => "How do I start a project with Michael?", 'answer' => "Send a message through the contact form on this site, email michaelsogagbozo@gmail.com, or chat on WhatsApp. Share what you need and Michael will get back to you with next steps."],
+    ];
+
     private const SERVICES = [
         'laravel-development-ghana' => [
             'name' => 'Laravel Development in Ghana & Remote',
@@ -216,7 +225,9 @@ class PortfolioController extends Controller
         $contactFormStartedAt = time();
         $contactFormSignature = $this->contactFormSignature($contactFormStartedAt);
 
-        return view('home', compact('designProjects', 'devProjects', 'designs', 'services', 'contactFormStartedAt', 'contactFormSignature'));
+        $faq = self::HOME_FAQ;
+
+        return view('home', compact('designProjects', 'devProjects', 'designs', 'services', 'faq', 'contactFormStartedAt', 'contactFormSignature'));
     }
 
     public function project(Project $project)

@@ -21,6 +21,14 @@
 
 @endforeach
 
+## Frequently asked questions
+
+@foreach(\App\Http\Controllers\PortfolioController::HOME_FAQ as $item)
+### {{ $item['question'] }}
+
+{{ $item['answer'] }}
+
+@endforeach
 ## About
 
 - [About Michael Agbozo]({{ route('about') }}): background, skills and how he works.

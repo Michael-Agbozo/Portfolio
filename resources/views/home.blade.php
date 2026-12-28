@@ -174,7 +174,8 @@
     {{-- Buttons on the left, stats on the right, on one line --}}
     <div class="em-hero-bar">
       <div class="em-actions">
-        <a href="#work" class="em-btn em-btn-mint">{{ __('View my work') }}</a>
+        <a href="#contact" class="em-btn em-btn-mint">{{ __('+ Start a project') }}</a>
+        <a href="#work" class="em-btn em-btn-ghost">{{ __('View my work') }}</a>
         <a href="/cv/michael-agbozo-cv.pdf" download class="em-btn em-btn-ghost">{{ __('Download CV ↓') }}</a>
       </div>
       <dl class="em-stats">
@@ -279,6 +280,20 @@
   </div>
 </section>
 
+{{-- ─── MID-PAGE CALL TO ACTION ─────────────────────────── --}}
+<section class="em-wrap em-cta-band" aria-label="{{ __('Start a project') }}">
+  <div class="em-cta-band-inner em-reveal">
+    <div>
+      <h2 class="em-cta-band-title">{{ __('Need a website, system or brand like these?') }}</h2>
+      <p class="em-cta-band-text">{{ __('Tell me what you have in mind and I’ll get back to you with next steps.') }}</p>
+    </div>
+    <div class="em-actions" style="margin-top:0">
+      <a href="#contact" class="em-btn em-btn-mint">{{ __('+ Start a project') }}</a>
+      <a href="{{ $whatsappUrl }}" target="_blank" rel="noopener" class="em-btn em-btn-outline">{{ __('Chat on WhatsApp') }}</a>
+    </div>
+  </div>
+</section>
+
 {{-- ─── DESIGNS ──────────────────────────────────────────── --}}
 <section class="em-section em-designs" id="designs">
   <div class="em-wrap em-section-pad">
@@ -352,6 +367,34 @@
 </section>
 
 {{-- ─── CONTACT ──────────────────────────────────────────── --}}
+{{-- ─── FAQ ──────────────────────────────────────────────── --}}
+<section class="em-section" id="faq">
+  <div class="em-wrap em-section-pad" style="max-width:980px">
+    <p class="em-eyebrow">{{ __('FAQ') }}</p>
+    <h2 class="em-h2" style="margin-bottom:32px">{{ __('Questions,') }} <span class="em-mint">{{ __('answered.') }}</span></h2>
+    <div class="em-faq">
+      @foreach($faq as $item)
+      <details>
+        <summary>{{ __($item['question']) }}</summary>
+        <p>{{ __($item['answer']) }}</p>
+      </details>
+      @endforeach
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{!! json_encode([
+    '@'.'context' => 'https://schema.org',
+    '@type' => 'FAQPage',
+    '@id' => url('/').'#faq',
+    'mainEntity' => collect($faq)->map(fn ($item) => [
+        '@type' => 'Question',
+        'name' => $item['question'],
+        'acceptedAnswer' => ['@type' => 'Answer', 'text' => $item['answer']],
+    ])->values()->all(),
+], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
+</script>
+
 <section class="em-section em-contact" id="contact">
   <div aria-hidden="true" class="em-contact-curtain em-curtain"></div>
   <div aria-hidden="true" class="em-contact-glow"></div>

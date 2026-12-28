@@ -59,4 +59,22 @@ class SeoTest extends TestCase
             ->assertSee('https://github.com/Michael-Agbozo', false)
             ->assertSee('https://www.linkedin.com/in/michael-agbozo-797b3a162/', false);
     }
+
+    public function test_homepage_has_faq_for_people_and_ai_tools(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('Does Michael work with clients outside Ghana?')
+            ->assertSee('"@type": "FAQPage"', false);
+
+        $this->get('/llms.txt')->assertOk()->assertSee('### Should my business choose WordPress or Laravel?');
+    }
+
+    public function test_homepage_offers_contact_near_the_top_and_after_the_work(): void
+    {
+        $html = $this->get('/')->assertOk()->getContent();
+
+        $hero = substr($html, strpos($html, 'class="em-hero"'), 6000);
+        $this->assertStringContainsString('href="#contact"', $hero);
+        $this->assertStringContainsString('Need a website, system or brand like these?', $html);
+    }
 }
