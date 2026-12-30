@@ -86,6 +86,14 @@
             "php-http/discovery": true
         }
     },
+    "conflict": {
+        "symfony/error-handler": ">=8.0,<8.1.15 || >=8.2,<8.2.2",
+        "symfony/http-foundation": ">=8.0,<8.1.15 || >=8.2,<8.2.2",
+        "symfony/http-kernel": ">=8.0,<8.1.15 || >=8.2,<8.2.2",
+        "symfony/mailer": ">=8.0,<8.1.15 || >=8.2,<8.2.2",
+        "symfony/mime": ">=8.0,<8.1.15 || >=8.2,<8.2.2",
+        "symfony/routing": ">=8.0,<8.1.15 || >=8.2,<8.2.2"
+    },
     "minimum-stability": "stable",
     "prefer-stable": true
 }
